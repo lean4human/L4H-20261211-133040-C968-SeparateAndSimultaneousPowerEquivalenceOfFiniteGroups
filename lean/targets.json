@@ -24,6 +24,30 @@
           "value": "这个问题的答案将说明，有限群各个幂映射有向图的同构类型是否足以确定其全部整数幂映射的同时等价类。"
         }
       },
+      "review": {
+        "boundary_cases": "Both clauses include zero and negative exponents. At zero the witness preserves identity and at one every bijection satisfies the equation. Singleton groups are in scope and cannot witness strictness.",
+        "correspondence": {
+          "conclusion": "The same pair satisfies separate equivalence and fails simultaneous equivalence. This is the existence proposition to be proved or negated.",
+          "correspondence": "The two local group instances supply the operations. The integer binders and type equivalences reproduce the equations, their quantifier order and the negation of the simultaneous condition.",
+          "definitions": "Definition One dot Four gives the functional digraph of an integer power. Items two and five of Definition One dot Five and Remark One dot Six give the two quantifier orders on page three.",
+          "hypotheses": "Both groups have finite carriers and their own group laws. Both clauses range over all integers and use carrier bijections.",
+          "reviewer": "site-review-Q0WHQ_zzcWqGjSiRIYpTUPt8o5B6gJiaVjbA3N1roYk",
+          "scope": "The numbered question ranges over all finite groups. The finite nilpotent theorem and the interpolation and classification questions on the following page have distinct scopes.",
+          "source_statement": "Problem Six dot One on page twenty-two asks to prove or disprove the existence of two finite groups that are separately equivalent for every integer power and fail simultaneous equivalence."
+        },
+        "dependencies": "The definitions are on page three and the question is on page twenty-two. The target imports Mathlib for group laws, integer powers, finiteness and type equivalences.",
+        "domains": "The existential carriers are finite groups. Elements range over the first carrier, their images over the second, and exponents over all integers. Transport to small carriers preserves the two conditions.",
+        "evidence": {
+          "audit_sha256": "6cf64cdd7ca97d73ca984cf79dd06bc391d9d5c370904e99c4def7e510b386ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db405c15dcffb12dbc687c409bab7577f48343d1d988c7bef5207507f2e2936b"
+        },
+        "nonvacuity": "The identity map at every exponent demonstrates separate equivalence on a group paired with itself. A witness to the complete statement must also exclude every common bijection for the same pair.",
+        "preparer": "site-publication-b41f31f76cb6faa5cbdca0857ace9ae036f794cd",
+        "reviewer": "site-review-Q0WHQ_zzcWqGjSiRIYpTUPt8o5B6gJiaVjbA3N1roYk",
+        "source_sha256": "0cf5e16ebf3071ae4b916d9a68ca50030a8eedb8ac34771c48cbf99fa218f06d",
+        "target_digest": "25a0326003e9e0f9535d97c853dfc75311475574e11495d4185be5aba3a1cb0a"
+      },
       "source": {
         "authors": [
           "Arthur Fernandes",
@@ -37,7 +61,7 @@
         "revision": "b41f31f76cb6faa5cbdca0857ace9ae036f794cd",
         "sha256": "0cf5e16ebf3071ae4b916d9a68ca50030a8eedb8ac34771c48cbf99fa218f06d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25a0326003e9e0f9535d97c853dfc75311475574e11495d4185be5aba3a1cb0a"
     }
   }

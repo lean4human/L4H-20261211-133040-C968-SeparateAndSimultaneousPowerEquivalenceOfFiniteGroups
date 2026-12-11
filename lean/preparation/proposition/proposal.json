@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that there exist finite groups $G$ and $H$ satisfying both conditions below.",
+      "id": "finite-group-pair",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (G H : Type) (groupG : Group G) (groupH : Group H),\n    letI : Group G := groupG\n    letI : Group H := groupH\n    Finite G ∧ Finite H ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every integer $t$, there is a bijection $f_t\\colon G\\to H$ of the underlying sets such that $f_t(g^t)=f_t(g)^t$ for every $g\\in G$.",
+      "id": "separate-integer-powers",
+      "lean_fragment": "(∀ t : ℤ, ∃ f : G ≃ H, ∀ g : G, f (g ^ t) = (f g) ^ t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. There is no single bijection $f\\colon G\\to H$ of the underlying sets such that $f(g^t)=f(g)^t$ for every $g\\in G$ and every integer $t$.",
+      "id": "no-simultaneous-bijection",
+      "lean_fragment": "¬ (∃ f : G ≃ H, ∀ (g : G) (t : ℤ), f (g ^ t) = (f g) ^ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponents include zero and negative integers.",
+      "id": "integer-exponent-domain",
+      "lean_fragment": "      (∀ t : ℤ, ∃ f : G ≃ H, ∀ g : G, f (g ^ t) = (f g) ^ t) ∧\n      ¬ (∃ f : G ≃ H, ∀ (g : G) (t : ℤ), f (g ^ t) = (f g) ^ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bijections act on the underlying sets of the groups.",
+      "id": "underlying-set-bijections",
+      "lean_fragment": "      (∀ t : ℤ, ∃ f : G ≃ H, ∀ g : G, f (g ^ t) = (f g) ^ t) ∧\n      ¬ (∃ f : G ≃ H, ∀ (g : G) (t : ℤ), f (g ^ t) = (f g) ^ t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b41f31f76cb6faa5cbdca0857ace9ae036f794cd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses both power relations on the same finite groups and fixes the existence claim whose proof or disproof answers the numbered question.",
+      "credit": "Arthur Fernandes, Claudio Qureshi, Lucas Reis, and Sávio Ribas pose the numbered question. Their introduction credits M. Larson with an earlier equivalent question about the partitions given by power graphs and individual power maps.",
+      "motivation": "The functional digraph of each individual power map records how that map acts on the group. The question asks whether these separate digraphs determine the class of all integer power maps under one common relabeling.",
+      "statement": "Prove or disprove that there exist finite groups $G$ and $H$ satisfying both conditions below.\n\n1. For every integer $t$, there is a bijection $f_t\\colon G\\to H$ of the underlying sets such that $f_t(g^t)=f_t(g)^t$ for every $g\\in G$.\n2. There is no single bijection $f\\colon G\\to H$ of the underlying sets such that $f(g^t)=f(g)^t$ for every $g\\in G$ and every integer $t$.",
+      "title": "Separate and simultaneous equivalence of power maps on finite groups"
+    },
+    "zh": {
+      "contribution": "Lean 陈述在同一对有限群上写明逐指数选取双射和共用一个双射的区别，并固定所求证明或否证的存在命题。",
+      "credit": "Arthur Fernandes、Claudio Qureshi、Lucas Reis 和 Sávio Ribas 提出了这一编号问题。他们在引言中将较早的等价问题归功于 M. Larson，该问题比较幂图与各个幂映射所诱导的划分。",
+      "motivation": "有限群每个幂映射的有向图描述了单个指数下的行为。此题问这些图是否足以确定所有整数幂映射在同一次重新标记下的等价类。",
+      "statement": "证明或否证存在同时满足以下两个条件的有限群 $G$ 和 $H$。\n\n1. 对每个整数 $t$，存在一个底集双射 $f_t\\colon G\\to H$，使得对每个 $g\\in G$ 都有 $f_t(g^t)=f_t(g)^t$。\n2. 不存在一个底集双射 $f\\colon G\\to H$，使得对每个 $g\\in G$ 和每个整数 $t$ 都有 $f(g^t)=f(g)^t$。",
+      "title": "有限群幂映射的逐指数等价与同时等价"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-133040-C968-SeparateAndSimultaneousPowerEquivalenceOfFiniteGroups",
+  "review_scope": {
+    "boundary_cases": "Both clauses include zero and negative exponents. At zero the witness preserves identity and at one every bijection satisfies the equation. Singleton groups are in scope and cannot witness strictness.",
+    "correspondence": {
+      "conclusion": "The same pair satisfies separate equivalence and fails simultaneous equivalence. This is the existence proposition to be proved or negated.",
+      "correspondence": "The two local group instances supply the operations. The integer binders and type equivalences reproduce the equations, their quantifier order and the negation of the simultaneous condition.",
+      "definitions": "Definition One dot Four gives the functional digraph of an integer power. Items two and five of Definition One dot Five and Remark One dot Six give the two quantifier orders on page three.",
+      "hypotheses": "Both groups have finite carriers and their own group laws. Both clauses range over all integers and use carrier bijections.",
+      "reviewer": "site-review-Q0WHQ_zzcWqGjSiRIYpTUPt8o5B6gJiaVjbA3N1roYk",
+      "scope": "The numbered question ranges over all finite groups. The finite nilpotent theorem and the interpolation and classification questions on the following page have distinct scopes.",
+      "source_statement": "Problem Six dot One on page twenty-two asks to prove or disprove the existence of two finite groups that are separately equivalent for every integer power and fail simultaneous equivalence."
+    },
+    "dependencies": "The definitions are on page three and the question is on page twenty-two. The target imports Mathlib for group laws, integer powers, finiteness and type equivalences.",
+    "domains": "The existential carriers are finite groups. Elements range over the first carrier, their images over the second, and exponents over all integers. Transport to small carriers preserves the two conditions.",
+    "nonvacuity": "The identity map at every exponent demonstrates separate equivalence on a group paired with itself. A witness to the complete statement must also exclude every common bijection for the same pair.",
+    "preparer": "site-publication-b41f31f76cb6faa5cbdca0857ace9ae036f794cd",
+    "reviewer": "site-review-Q0WHQ_zzcWqGjSiRIYpTUPt8o5B6gJiaVjbA3N1roYk",
+    "source_sha256": "0cf5e16ebf3071ae4b916d9a68ca50030a8eedb8ac34771c48cbf99fa218f06d",
+    "target_digest": "25a0326003e9e0f9535d97c853dfc75311475574e11495d4185be5aba3a1cb0a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arthur Fernandes",
+      "Claudio Qureshi",
+      "Lucas Reis",
+      "Sávio Ribas"
+    ],
+    "locator": "Section Six, Problem Six dot One, on page twenty-two. The relations are given in items two and five of Definition One dot Five and expanded in Remark One dot Six on page three.",
+    "path": "README.md",
+    "prior_credit": "Fernandes, Qureshi, Reis, and Ribas pose the question in this form. On page four they credit M. Larson with the earlier question of whether the partition by power graphs differs from the partition by individual power maps. Their theorem for all finite groups identifies the power graph partition with the partition defined by a single bijection preserving every integer power, so the two questions are equivalent.",
+    "revision": "b41f31f76cb6faa5cbdca0857ace9ae036f794cd",
+    "sha256": "0cf5e16ebf3071ae4b916d9a68ca50030a8eedb8ac34771c48cbf99fa218f06d"
+  },
+  "source_digest": "0cf5e16ebf3071ae4b916d9a68ca50030a8eedb8ac34771c48cbf99fa218f06d",
+  "sources": {
+    "README.md": {
+      "sha256": "0cf5e16ebf3071ae4b916d9a68ca50030a8eedb8ac34771c48cbf99fa218f06d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (G H : Type) (groupG : Group G) (groupH : Group H),\n    letI : Group G := groupG\n    letI : Group H := groupH\n    Finite G ∧ Finite H ∧\n      (∀ t : ℤ, ∃ f : G ≃ H, ∀ g : G, f (g ^ t) = (f g) ^ t) ∧\n      ¬ (∃ f : G ≃ H, ∀ (g : G) (t : ℤ), f (g ^ t) = (f g) ^ t)\n",
+    "state": "preparing",
+    "target_digest": "25a0326003e9e0f9535d97c853dfc75311475574e11495d4185be5aba3a1cb0a"
+  },
+  "target_id": "proposition"
+}
