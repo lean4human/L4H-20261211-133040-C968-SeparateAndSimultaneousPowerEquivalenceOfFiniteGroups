@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If a chosen carrier is a singleton, the bijection at zero forces the other to be a singleton. Such groups have a common power-preserving bijection.",
+      "clause": "finite-group-pair",
+      "conclusion": "One pair must satisfy both separate equivalence and failure of simultaneous equivalence. The negation of this existence claim gives a negative answer.",
+      "definitions": "The two local group instances supply the group laws. Finiteness applies to the whole carrier of each group.",
+      "dependencies": "Mathlib supplies finite carriers, group structures, set equivalences and integer powers. A finite abstract group can be transported to a small carrier.",
+      "hypotheses": "The carriers are arbitrary finite groups. There are no restrictions on commutativity, nilpotence, order or exponent.",
+      "nonvacuity": "Every finite group paired with itself satisfies the separate condition. A witness to the conjunction must also fail the simultaneous condition.",
+      "quantifiers": "The two carriers and their group structures are existentially bound before both clauses. Both clauses use this same fixed pair.",
+      "scope_and_credit": "Fernandes, Qureshi, Reis, and Ribas pose the existence claim as Problem Six dot One on page twenty-two. They credit Larson with the earlier equivalent partition question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the equation forces identity preservation. At one it holds for every bijection. Exponent minus one concerns the inverse maps.",
+      "clause": "separate-integer-powers",
+      "conclusion": "This is relation five. The equation makes the chosen carrier bijection intertwine the two power maps for the fixed exponent.",
+      "definitions": "Each vertex of the functional digraph has one outgoing edge to its power. A digraph isomorphism sends that edge to the unique outgoing edge at the image vertex.",
+      "dependencies": "Definition One dot Four, item five of Definition One dot Five, and Remark One dot Six on page three specify this condition and the integer domain.",
+      "hypotheses": "The two chosen finite groups and their laws remain fixed. The exponent is unrestricted and the witness may depend on it.",
+      "nonvacuity": "A common power-preserving bijection supplies a witness for each exponent. Separate witnesses alone leave their joint compatibility open.",
+      "quantifiers": "For every integer exponent a carrier bijection is chosen, and then the equation must hold for every element of the first group. Bijections may be reused across exponents.",
+      "scope_and_credit": "This is the positive relation in Problem Six dot One. Theorem One dot Seven records that simultaneous equivalence implies separate equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A map satisfying the equations only for some elements or exponents cannot refute this clause. The trivial self-pair always has a common bijection.",
+      "clause": "no-simultaneous-bijection",
+      "conclusion": "The second conjunct expresses failure of relation two. With relation five, it asserts strictness of the refinement of the separate partition by the simultaneous partition.",
+      "definitions": "Item two of Definition One dot Five and Remark One dot Six require one carrier bijection preserving every integer power.",
+      "dependencies": "The type equivalence, group powers, and negation use standard Lean definitions. Theorem One dot Seven identifies the simultaneous and power graph partitions.",
+      "hypotheses": "The same two finite groups and integer exponent domain enter both clauses. The negation applies to the common-bijection condition.",
+      "nonvacuity": "The separate condition already supplies ordinary carrier bijections. The obstruction required here therefore concerns compatibility across all powers.",
+      "quantifiers": "Negation covers the existence of a single bijection that satisfies universal checks over elements and integer exponents. The two universal binders may be interchanged.",
+      "scope_and_credit": "This is the negative relation in Problem Six dot One. The team result for the first alternative of Problem Six dot Two uses pairs that satisfy the simultaneous relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both ranges include zero, one, minus one and every other positive or negative integer.",
+      "clause": "integer-exponent-domain",
+      "conclusion": "The natural language assumption and both Lean integer binders preserve the entire exponent domain specified on page three.",
+      "definitions": "Integer powers use the respective group laws. The zero power is the identity and negative exponents use inverses.",
+      "dependencies": "Definition One dot Four and Remark One dot Six specify the integer domain. The Mathlib group instances supply the operations needed in both powers.",
+      "hypotheses": "The group structures remain fixed. Neither binder imposes a lower bound, positivity condition or modulus.",
+      "nonvacuity": "Integer exponents form an inhabited domain and their powers are total. In particular, the zero instance forces identity preservation.",
+      "quantifiers": "Both exponent binders range over all integers. The binder precedes the separate bijection choice and follows the choice of a candidate common bijection.",
+      "scope_and_credit": "The four authors specify this domain in the definitions used by the numbered question. Problem Six dot One leaves the domain unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A carrier bijection forces equal cardinalities, including for singleton carriers. At zero the equation also requires identity preservation.",
+      "clause": "underlying-set-bijections",
+      "conclusion": "Both clauses quantify over the same kind of bijection. Their difference lies in the position of its existential quantifier relative to the exponent.",
+      "definitions": "A Lean type equivalence is a bijection of underlying sets. In both clauses the matching equation is the added power compatibility condition.",
+      "dependencies": "Remark One dot Six expands both conditions. Item two gives the common bijection directly and Definition One dot Four describes the functional digraph for item five.",
+      "hypotheses": "The powers use the two fixed group laws. The carrier bijection has no group-homomorphism hypothesis.",
+      "nonvacuity": "Equal finite cardinalities suffice for a set bijection. The equations impose compatibility with the respective power operations.",
+      "quantifiers": "A carrier bijection is chosen for each exponent in the separate clause. The simultaneous clause excludes a single carrier bijection valid for all exponents.",
+      "scope_and_credit": "The source is the authors’ definitions on page three. The earlier equivalent question they credit to Larson uses the power graph description.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db405c15dcffb12dbc687c409bab7577f48343d1d988c7bef5207507f2e2936b",
+  "repository": "lean4human/L4H-20261211-133040-C968-SeparateAndSimultaneousPowerEquivalenceOfFiniteGroups",
+  "reviewer_operation": "site-review-Q0WHQ_zzcWqGjSiRIYpTUPt8o5B6gJiaVjbA3N1roYk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete question on page twenty-two is one existence proposition with two conjuncts. Page three expands relation five as a bijection chosen after the exponent and relation two as one bijection chosen before both universal checks. The frozen source and Lean preserve both finite group binders, the integer domain, the carrier bijections, the power equations and negation of the simultaneous condition. Theorem One dot Seven gives the equivalence with the strictness question for the power graph and individual power map partitions. The problems on the following page impose no extra conditions on this proposition.",
+  "source_digest": "0cf5e16ebf3071ae4b916d9a68ca50030a8eedb8ac34771c48cbf99fa218f06d",
+  "target_id": "proposition"
+}
